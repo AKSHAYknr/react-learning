@@ -1,23 +1,35 @@
-function ListGroup() {
-  let items = ["New york", "Delhi", "Kochi", "calicut"];
-  items = [];
+import { useState } from "react";
+interface Props{
+    items : string[];
+    heading : string;
+    onSelectItem : (item: string) => void;
+}
 
-//   if (items.length === 0) {
-//     return (
-//       <>
-//         <h1>List</h1>
-//         <h3>List Is Empty</h3>
-//       </>
-//     );
-//   }
-
+function ListGroup({items, heading, onSelectItem}: Props) {
+ 
+  //hook
+  const [selctedIndex, setSelectedIndex] = useState(-1);
+  
   return (
     <>
-      <h1>List</h1>
+      <h1>{heading}</h1>
       {items.length === 0 ? <p>No items Found</p> : null}
       <ul className="list-group">
-        {items.map((item) => (
-          <li key={item}>{item}</li>
+        {items.map((item, index) => (
+          <li
+            className={
+              selctedIndex === index
+                ? "list-group-item active"
+                : "list-group-item"
+            }
+            key={item}
+            onClick={() => {
+              setSelectedIndex(index);
+              onSelectItem(item);
+            }}
+          >
+            {item}
+          </li>
         ))}
       </ul>
     </>
