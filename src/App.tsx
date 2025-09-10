@@ -1,4 +1,6 @@
+import { useState } from "react";
 import Alert from "./Components/Alert";
+import Button from "./Components/Button";
 import ListGroup from "./Components/ListGroup";
 
 function App() {
@@ -7,7 +9,7 @@ function App() {
     console.log(item);
   };
   let heading = "Cities";
-
+  const [alertVisible, setAlterVisibility] = useState(false)
   return (
     <>
       <div>
@@ -17,8 +19,9 @@ function App() {
           onSelectItem={handleSelectItem}
         />
       </div>
-      <div className="alert alert-primary">
-        <Alert>Hello World</Alert>
+      <div>
+        {alertVisible && <Alert onClose={() => setAlterVisibility(false)}>Hello World</Alert>}
+        <Button color = 'danger' onClick={() => setAlterVisibility(true)}>My Button</Button>
       </div>
     </>
   );
